@@ -1,67 +1,139 @@
+import 'package:cosmetics/views/home/pages/cartpage/utils/providers/cart_provider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/ui/app_image.dart';
 import 'package:flutter/material.dart';
-import '../../cartpage/utils/providers/cart_provider.dart';
 import '../../cartpage/utils/models/product.dart';
+import 'dart:convert';
 
-class HomeGridView extends StatelessWidget {
+class HomeGridView extends StatefulWidget {
   const HomeGridView({super.key});
 
-  // Convert your list to Product objects
-  final _list = const [
-    _Modle(
-      'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
-      '\$44.99',
-      'Face tint / lip tint',
-      1,
-    ),
-    _Modle(
-      'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
-      '\$44.99',
-      'Face tint / lip tint',
-      2,
-    ),
-    _Modle(
-      'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
-      '\$44.99',
-      'Athe Red lipstick',
-      3,
-    ),
-    _Modle(
-      'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
-      '\$44.99',
-      'Athe Red lipstick',
-      4,
-    ),
-    _Modle(
-      'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
-      '\$44.99',
-      'Face tint / lip tint',
-      5,
-    ),
-    _Modle(
-      'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
-      '\$44.99',
-      'Athe Red lipstick',
-      6,
-    ),
-    _Modle(
-      'https://img.joomcdn.net/307c7497a72f45db4cd241c998ca272a6efa670e_original.jpeg',
-      '\$44.99',
-      'Athe Red lipstick',
-      7,
-    ),
-    _Modle(
-      'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
-      '\$44.99',
-      'Face tint / lip tint',
-      8,
-    ),
-  ];
+  @override
+  State<HomeGridView> createState() => _HomeGridViewState();
+}
+
+class _HomeGridViewState extends State<HomeGridView> {
+  List<Product> _products = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProducts();
+  }
+
+  Future<void> _loadProducts() async {
+    try {
+      // This is your API data - in production, you would fetch this from API
+      final jsonData = '''
+        [
+          {
+            "id": 1,
+            "name": "Face tint / lip tint",
+            "description": "",
+            "price": 44.99,
+            "stock": 100,
+            "imageUrl": "https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg",
+            "categoryId": null
+          },
+          {
+            "id": 2,
+            "name": "Athe Red lipstick",
+            "description": "",
+            "price": 60.99,
+            "stock": 100,
+            "imageUrl": "https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg",
+            "categoryId": null
+          },
+          {
+            "id": 3,
+            "name": "Mascara for lashes",
+            "description": "",
+            "price": 673.99,
+            "stock": 100,
+            "imageUrl": "https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg",
+            "categoryId": null
+          },
+          {
+            "id": 4,
+            "name": "Blemish cover",
+            "description": "",
+            "price": 23.99,
+            "stock": 100,
+            "imageUrl": "https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg",
+            "categoryId": null
+          },
+          {
+            "id": 5,
+            "name": "IDYLL Perfume",
+            "description": "",
+            "price": 43.99,
+            "stock": 100,
+            "imageUrl": "https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg",
+            "categoryId": null
+          },
+          {
+            "id": 6,
+            "name": "Hand Cream",
+            "description": "",
+            "price": 26.99,
+            "stock": 100,
+            "imageUrl": "https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg",
+            "categoryId": null
+          },
+          {
+            "id": 7,
+            "name": "Pink Lipstick",
+            "description": "",
+            "price": 96.99,
+            "stock": 100,
+            "imageUrl": "https://img.joomcdn.net/307c7497a72f45db4cd241c998ca272a6efa670e_original.jpeg",
+            "categoryId": null
+          },
+          {
+            "id": 8,
+            "name": "Cleansing Foam",
+            "description": "",
+            "price": 65.99,
+            "stock": 100,
+            "imageUrl": "https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg",
+            "categoryId": null
+          }
+        ]
+      ''';
+
+      final List<dynamic> data = json.decode(jsonData);
+      
+      setState(() {
+        _products = data.map((json) => Product.fromJson({
+          'id': json['id'],
+          'name': json['name'],
+          'description': json['description'],
+          'price': json['price'],
+          'stock': json['stock'],
+          'image': json['imageUrl'] ?? 'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
+          'category': 'makeup',
+          'categoryId': json['categoryId'],
+        })).toList();
+        _isLoading = false;
+      });
+    } catch (e) {
+      print('Error loading products: $e');
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return Center(
+        child: CircularProgressIndicator(),
+      );
+    }
+
     return GridView.builder(
       padding: EdgeInsets.only(bottom: 100.r),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -71,11 +143,11 @@ class HomeGridView extends StatelessWidget {
         childAspectRatio: 176 / 237,
       ),
       shrinkWrap: true,
-      itemCount: _list.length,
+      itemCount: _products.length,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
         return _Item(
-          prodcutModel: _list[index],
+          product: _products[index],
         );
       },
     );
@@ -83,8 +155,8 @@ class HomeGridView extends StatelessWidget {
 }
 
 class _Item extends StatelessWidget {
-  const _Item({required this.prodcutModel});
-  final _Modle prodcutModel;
+  const _Item({required this.product});
+  final Product product;
 
   @override
   Widget build(BuildContext context) {
@@ -115,29 +187,20 @@ class _Item extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4.r),
                 child: AppImage(
                   fit: BoxFit.cover,
-                  image: prodcutModel.image,
+                  image: product.image ?? 'https://images.satu.kz/186949256_w200_h200_athe-authentic-lip.jpg',
                   width: double.infinity,
+                  height: 140.h,
                 ),
               ),
               // Add to Cart Button
               GestureDetector(
                 onTap: () {
-                  // Convert _Modle to Product and add to cart
-                  final product = Product(
-                    id: prodcutModel.id,
-                    name: prodcutModel.title,
-                    description: prodcutModel.title,
-                    price: _extractPrice(prodcutModel.price),
-                    image: prodcutModel.image,
-                    category: 'makeup',
-                  );
-
-                  cartProvider.addToCart(product);
+                  cartProvider.addToCart(product.id);
 
                   // Show success message
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('${prodcutModel.title} added to cart!'),
+                      content: Text('${product.name} added to cart!'),
                       duration: const Duration(milliseconds: 800),
                       backgroundColor: const Color(0xffD75D72),
                       behavior: SnackBarBehavior.floating,
@@ -167,17 +230,17 @@ class _Item extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           Text(
-            prodcutModel.title,
+            product.name,
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14.sp,
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(
-            height: 5.h,
-          ),
+          SizedBox(height: 5.h),
           Text(
-            prodcutModel.price,
+            '\$${product.price.toStringAsFixed(2)}',
             style: TextStyle(
               color: const Color(0xff70839C),
               fontSize: 12.sp,
@@ -188,17 +251,4 @@ class _Item extends StatelessWidget {
       ),
     );
   }
-
-  // Helper function to extract price from string like "$44.99"
-  double _extractPrice(String priceString) {
-    // Remove $ and convert to double
-    final cleanPrice = priceString.replaceAll('\$', '').trim();
-    return double.tryParse(cleanPrice) ?? 0.0;
-  }
-}
-
-class _Modle {
-  final String image, title, price;
-  final int id;
-  const _Modle(this.image, this.price, this.title, this.id);
 }

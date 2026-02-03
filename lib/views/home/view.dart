@@ -21,7 +21,7 @@ class _HomeViewState extends State<HomeView> {
   final _homeList = [
     const _HomeModel('home.svg', HomePage()),
     const _HomeModel('categories.svg', CategoriesView()),
-    const _HomeModel('cart.svg', CartView()),
+    const _HomeModel('cart.svg', CartPage()),
     const _HomeModel('profile.svg', ProfilePage()),
   ];
 

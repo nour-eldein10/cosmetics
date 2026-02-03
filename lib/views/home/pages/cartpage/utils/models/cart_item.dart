@@ -1,3 +1,4 @@
+// FILE: lib/models/cart_item.dart
 import 'product.dart';
 
 class CartItem {
@@ -21,7 +22,7 @@ class CartItem {
   factory CartItem.fromJson(Map<String, dynamic> json) {
     return CartItem(
       product: Product.fromJson(json['product']),
-      quantity: json['quantity'],
+      quantity: json['quantity'] ?? 1,
     );
   }
 }

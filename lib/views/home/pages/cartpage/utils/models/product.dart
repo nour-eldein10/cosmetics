@@ -1,3 +1,4 @@
+// FILE: lib/models/product.dart
 class Product {
   final int id;
   final String name;
@@ -28,12 +29,12 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json['id'],
-      name: json['name'],
-      description: json['description'],
-      price: json['price'].toDouble(),
-      image: json['image'],
-      category: json['category'],
+      id: json['id'] ?? 0,
+      name: json['name'] ?? '',
+      description: json['description'] ?? '',
+      price: (json['price'] is String ? double.tryParse(json['price']) : json['price']?.toDouble()) ?? 0.0,
+      image: json['image'] ?? json['imageUrl'] ?? '',
+      category: json['category'] ?? 'makeup',
     );
   }
 }

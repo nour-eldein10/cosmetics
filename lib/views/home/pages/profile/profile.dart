@@ -14,7 +14,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   final UserProfile _userProfile = const UserProfile(
-    name: 'jasmine ahmed',
+    name: 'Jasmine Ahmed',
     avatarUrl:
         'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400',
   );
@@ -94,52 +94,74 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        child: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: Stack(
-                  children: [
-                    Stack(
-                      children: [
-                        Container(
-                          height: 100,
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Color(0xFFE8D5FF),
-                                Color(0xFFFFB3D9),
-                                Color(0xFFD4E5D4),
-                              ],
-                              stops: [0.0, 0.45, 0.95],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Positioned(
-                      height: 200,
-                      right: 22,
-                      left: 22,
-                      top: 50,
+      backgroundColor: Color( 0xffD9D9D9),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            // Gradient Background (Top portion only)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 280,
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0xFFE8D5FF), // Light purple
+                      Color(0xFFFFB3D9), // Pink
+                      Color(0xFFD4E5D4), // Light green
+                    ],
+                    stops: [0.0, 0.5, 1.0],
+                  ),
+                ),
+              ),
+            ),
+              
 
-                      child: ProfileHeader(profile: _userProfile),
-                    ),
-                    Positioned(
-                      height: 500,
-                      right: 22,
-                      left: 22,
-                      top: 300,
-                      child: MenuList(menuItems: _getMenuItems()),
+            // Main Content
+            Stack(
+              children: [
+                Column(
+                  children: [
+                    
+                    // Status Bar Space
+                    const SizedBox(height: 222),
+                
+                    // Profile Header with Avatar (overlapping gradient)
+                 
+                
+                    // Menu List
+                    Expanded(
+                      child: Container(
+                        color: Color( 0xffD9D9D9),
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(20, 130, 20, 100),
+                          child: MenuList(menuItems: _getMenuItems()),
+                        ),
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
+                 Positioned(
+                  left: 300,
+                  
+                  top: 150,
+                   child: SizedBox(
+                    height: 160,
+                    child: Center(child: Positioned(
+                      top: 22,
+                      child: ProfileHeader(profile: _userProfile))),
+                                   ),
+                 ),
+              ],
+            ),
+
+            // Bottom Navigation Bar
+           
+          ],
         ),
       ),
     );
@@ -157,19 +179,22 @@ class ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
+        // Avatar with shadow
         Container(
           width: 100,
           height: 100,
-          padding: const EdgeInsets.all(4),
+          padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white,
+            color:  Color( 0xffD9D9D9),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.12),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
+                color: Colors.black.withOpacity(0.15),
+                blurRadius: 15,
+                offset: const Offset(0, 5),
+                spreadRadius: 1,
               ),
             ],
           ),
@@ -179,19 +204,30 @@ class ProfileHeader extends StatelessWidget {
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => Container(
                 color: Colors.grey[300],
-                child: const Icon(Icons.person, size: 50),
+                child: const Icon(Icons.person, size: 50, color: Colors.grey),
               ),
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+                return Container(
+                  color: Colors.grey[200],
+                  child: const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                );
+              },
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
+        // Name
         Text(
           profile.name,
           style: const TextStyle(
-            fontSize: 20,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
             color: Color(0xFF4A5568),
-            letterSpacing: -0.3,
+            letterSpacing: -0.2,
+            height: 1.2,
           ),
         ),
       ],
@@ -209,7 +245,7 @@ class MenuList extends StatelessWidget {
       children: menuItems
           .map(
             (item) => Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.only(bottom: 10),
               child: MenuItem(menuItem: item),
             ),
           )
@@ -228,52 +264,56 @@ class MenuItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: menuItem.onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        borderRadius: BorderRadius.circular(10),
+        child: Ink(
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
+            color: Color( 0xffD9D9D9),
+            borderRadius: BorderRadius.circular(10),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.08),
-                blurRadius: 8,
+                color: Colors.black.withOpacity(0.06),
+                blurRadius: 6,
                 offset: const Offset(0, 2),
+                spreadRadius: 0,
               ),
             ],
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    menuItem.icon,
-                    size: 24,
-                    color: menuItem.isLogout
-                        ? const Color(0xFFEF4444)
-                        : const Color(0xFF4A5568),
-                  ),
-                  const SizedBox(width: 14),
-                  Text(
-                    menuItem.label,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      menuItem.icon,
+                      size: 22,
                       color: menuItem.isLogout
                           ? const Color(0xFFEF4444)
-                          : const Color(0xFF4A5568),
+                          : const Color(0xFF5A6A7A),
                     ),
-                  ),
-                ],
-              ),
-              if (!menuItem.isLogout)
-                const Icon(
-                  Icons.chevron_right,
-                  size: 24,
-                  color: Color(0xFF718096),
+                    const SizedBox(width: 12),
+                    Text(
+                      menuItem.label,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: menuItem.isLogout
+                            ? const Color(0xFFEF4444)
+                            : const Color(0xFF3D4852),
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
                 ),
-            ],
+                if (!menuItem.isLogout)
+                  Icon(
+                    Icons.chevron_right,
+                    size: 22,
+                    color: const Color(0xFFADB5BD),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
